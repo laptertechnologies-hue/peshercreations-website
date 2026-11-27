@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.5rem;
+  --background: #faf8f4;
+  --foreground: #111a3a;
+  --card: #ffffff;
+  --card-foreground: #111a3a;
+  --popover: #ffffff;
+  --popover-foreground: #111a3a;
+  --primary: #1d378f;
+  --primary-foreground: #faf8f4;
+  --secondary: #eef2fa;
+  --secondary-foreground: #1a2e75;
+  --muted: #f2efe9;
+  --muted-foreground: #5b6478;
+  --accent: #57cfa0;
+  --accent-foreground: #0e1733;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #dde3ee;
+  --input: #dde3ee;
+  --ring: #1d378f;
+  --ink: #0b122b;
+  --ink-foreground: #f5f3ee;
+  --gradient-ink: linear-gradient(160deg, #0e1736 0%, #193182 100%);
+  --gradient-scrim: linear-gradient(180deg, rgba(10, 16, 38, 0.2) 0%, rgba(10, 16, 38, 0.86) 100%);
+  --shadow-lift: 0 24px 48px -24px rgba(18, 36, 102, 0.45);
+}
+
+@supports (color: oklch(50% 0.1 200)) {
+  :root {
+    --background: oklch(98.5% 0.006 95);
+    --foreground: oklch(22% 0.06 265);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(22% 0.06 265);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(22% 0.06 265);
+    --primary: oklch(36% 0.15 264);
+    --primary-foreground: oklch(98.5% 0.006 95);
+    --secondary: oklch(95% 0.015 250);
+    --secondary-foreground: oklch(30% 0.12 264);
+    --muted: oklch(95% 0.01 95);
+    --muted-foreground: oklch(48% 0.04 260);
+    --accent: oklch(80% 0.12 165);
+    --accent-foreground: oklch(20% 0.06 265);
+    --destructive: oklch(57.7% 0.245 27.325);
+    --destructive-foreground: oklch(98.5% 0 0);
+    --border: oklch(90% 0.015 250);
+    --input: oklch(90% 0.015 250);
+    --ring: oklch(36% 0.15 264);
+    --ink: oklch(18% 0.06 265);
+    --ink-foreground: oklch(96% 0.01 95);
+    --gradient-ink: linear-gradient(160deg, oklch(20% 0.07 265) 0%, oklch(32% 0.14 264) 100%);
+    --gradient-scrim: linear-gradient(180deg, oklch(15% 0.05 265 / 0.2) 0%, oklch(15% 0.05 265 / 0.85) 100%);
+    --shadow-lift: 0 24px 48px -24px oklch(25% 0.12 264 / 0.45);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.bg-ink {
+  background-color: var(--ink);
+}
+
+.bg-ink-gradient {
+  background-image: var(--gradient-ink);
+}
+
+.bg-scrim {
+  background-image: var(--gradient-scrim);
+}
+
+.shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes draw {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both rise;
+}
+
+.animate-kenburns {
+  animation: 9s ease-out both kenburns;
+}
+
+.animate-marquee {
+  animation: 32s linear infinite marquee;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-draw {
+  transform-origin: left center;
+  animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.22s both draw;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-kenburns,
+  .animate-marquee,
+  .animate-draw {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
