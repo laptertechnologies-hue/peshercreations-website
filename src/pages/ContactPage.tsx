@@ -4,6 +4,7 @@ import { Phone, Mail, MapPin, CheckCircle2, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
+import { InstagramIcon, TikTokIcon } from '../components/SocialIcons';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -90,7 +91,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="space-y-4 pt-2">
             <a
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Pesher Creations, I would like to inquire about a project.')}`}
               target="_blank"
@@ -100,6 +101,32 @@ export default function ContactPage() {
               <MessageCircle className="h-4 w-4" />
               Chat on WhatsApp ({COMPANY_INFO.whatsappDisplay})
             </a>
+
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
+                Follow our work
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2.5">
+                <a
+                  href={COMPANY_INFO.socials.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-xs font-bold text-foreground transition hover:border-primary hover:text-primary sm:text-sm"
+                >
+                  <InstagramIcon className="h-4 w-4 text-primary" />
+                  Instagram ({COMPANY_INFO.socials.instagram.handle})
+                </a>
+                <a
+                  href={COMPANY_INFO.socials.tiktok.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-xs font-bold text-foreground transition hover:border-primary hover:text-primary sm:text-sm"
+                >
+                  <TikTokIcon className="h-4 w-4 text-primary" />
+                  TikTok ({COMPANY_INFO.socials.tiktok.handle})
+                </a>
+              </div>
+            </div>
           </div>
         </Reveal>
 

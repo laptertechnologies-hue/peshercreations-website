@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight, Mail, Phone, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { CookieConsent, triggerCookieSettings } from './CookieConsent';
+import { InstagramIcon, TikTokIcon } from './SocialIcons';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -193,6 +194,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Get a free quote
               <ArrowRight className="h-4 w-4" />
             </Link>
+            <div className="mt-4 flex items-center justify-center gap-3 border-t border-border pt-4">
+              <a
+                href={COMPANY_INFO.socials.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Pesher Creations on Instagram"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                {COMPANY_INFO.socials.instagram.handle}
+              </a>
+              <a
+                href={COMPANY_INFO.socials.tiktok.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Pesher Creations on TikTok"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
+              >
+                <TikTokIcon className="h-4 w-4" />
+                {COMPANY_INFO.socials.tiktok.handle}
+              </a>
+            </div>
           </nav>
         )}
       </header>
@@ -236,10 +259,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <p className="text-sm leading-7 opacity-80">
-            Design, construction, power and civil works across Uganda. Integrity, durability and
-            local expertise on every site.
-          </p>
+          <div className="space-y-4">
+            <p className="text-sm leading-7 opacity-80">
+              Design, construction, power and civil works across Uganda. Integrity, durability and
+              local expertise on every site.
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={COMPANY_INFO.socials.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Pesher Creations on Instagram"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-ink-foreground transition hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>{COMPANY_INFO.socials.instagram.handle}</span>
+              </a>
+              <a
+                href={COMPANY_INFO.socials.tiktok.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Pesher Creations on TikTok"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-ink-foreground transition hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                <TikTokIcon className="h-4 w-4" />
+                <span>{COMPANY_INFO.socials.tiktok.handle}</span>
+              </a>
+            </div>
+          </div>
 
           <div className="flex flex-col gap-2.5 text-sm">
             {NAV_LINKS.map((item) => (

@@ -27,6 +27,18 @@ export const COMPANY_INFO = {
   whatsappDisplay: '+256 701 045 450',
   email: 'peshercreations@gmail.com',
   location: 'Kampala, Uganda',
+  socials: {
+    tiktok: {
+      name: 'TikTok',
+      handle: '@pesher.creations',
+      url: 'https://www.tiktok.com/@pesher.creations?_r=1&_t=ZS-9BmGdZslIm4',
+    },
+    instagram: {
+      name: 'Instagram',
+      handle: '@pesher_uganda',
+      url: 'https://www.instagram.com/pesher_uganda?gwpx=b3NwM2Jqc2RpaGNj',
+    },
+  },
 };
 
 export const PILLARS = [
