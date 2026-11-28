@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { CookieConsent, triggerCookieSettings } from './CookieConsent';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -30,6 +31,16 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: 'Contact & Quotes — Pesher Constructions',
     description:
       'Request a clear, honest quotation for design, construction, power or civil works in Uganda.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy — Pesher Constructions',
+    description:
+      'How Pesher Constructions collects, uses, and protects your personal and project inquiry information.',
+  },
+  '/cookie-policy': {
+    title: 'Cookie Policy — Pesher Constructions',
+    description:
+      'Details on the cookies and local storage used on peshercreations.com and how to manage your preferences.',
   },
 };
 
@@ -70,12 +81,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
     };
   }, [menuOpen]);
 
-  // Dynamic per-route document title & meta description
+  // Dynamic per-route document title, meta description & canonical URL
   useEffect(() => {
     const meta = ROUTE_META[location.pathname] || ROUTE_META['/'];
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      const cleanPath = ROUTE_META[location.pathname] ? location.pathname : '/';
+      canonicalEl.setAttribute('href', `${COMPANY_INFO.domain}${cleanPath}`);
+    }
   }, [location.pathname]);
 
   const solidHeader = scrolled || menuOpen;
@@ -208,6 +224,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-white/10 pt-3 text-xs">
+              <Link
+                to="/privacy-policy"
+                className="opacity-75 transition-opacity hover:text-accent hover:opacity-100"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/cookie-policy"
+                className="opacity-75 transition-opacity hover:text-accent hover:opacity-100"
+              >
+                Cookie Policy
+              </Link>
+              <button
+                type="button"
+                onClick={triggerCookieSettings}
+                className="text-left opacity-75 transition-opacity hover:text-accent hover:opacity-100"
+              >
+                Cookie Settings
+              </button>
+            </div>
           </div>
         </div>
 
@@ -215,6 +252,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           © {new Date().getFullYear()} {COMPANY_INFO.name} · Uganda
         </div>
       </footer>
+
+      <CookieConsent />
     </div>
   );
 }

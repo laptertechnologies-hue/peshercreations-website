@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, CheckCircle2, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
 import { PageHero } from '../components/PageHero';
@@ -208,6 +209,17 @@ export default function ContactPage() {
               >
                 {submitting ? 'Sending request...' : 'Send quote request'}
               </button>
+
+              <p className="text-center text-xs leading-relaxed text-muted-foreground">
+                By submitting this form, you agree to our{' '}
+                <Link
+                  to="/privacy-policy"
+                  className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
+                >
+                  Privacy Policy
+                </Link>
+                . Your project details remain strictly confidential.
+              </p>
             </form>
           )}
         </Reveal>
