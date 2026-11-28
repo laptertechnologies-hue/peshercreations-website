@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Mail, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, ArrowRight, Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { CookieConsent, triggerCookieSettings } from './CookieConsent';
-import { InstagramIcon, TikTokIcon } from './SocialIcons';
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -236,7 +236,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 rel="noopener noreferrer"
                 className="flex w-fit items-center gap-2 opacity-85 transition hover:text-accent hover:opacity-100"
               >
-                <MessageCircle className="h-4 w-4 text-accent" />
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 <span>WhatsApp: {COMPANY_INFO.whatsappDisplay}</span>
               </a>
               <p className="flex flex-wrap items-center gap-2 opacity-80">
@@ -326,6 +326,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
           © {new Date().getFullYear()} {COMPANY_INFO.name} · {COMPANY_INFO.email} · Uganda
         </div>
       </footer>
+
+      {/* Floating WhatsApp Quick-Chat Button */}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Chat with ${COMPANY_INFO.name} on WhatsApp (${COMPANY_INFO.whatsappDisplay})`}
+        className="group fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] p-3.5 text-white shadow-lg ring-4 ring-[#25D366]/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#20bd5a] hover:shadow-xl sm:bottom-6 sm:right-6 sm:px-5 sm:py-3.5"
+      >
+        <WhatsAppIcon className="h-6 w-6 shrink-0" />
+        <span className="hidden text-sm font-bold tracking-tight sm:inline">
+          Chat on WhatsApp
+        </span>
+      </a>
 
       <CookieConsent />
     </div>

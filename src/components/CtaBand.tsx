@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { Reveal } from './Reveal';
+import { WhatsAppIcon } from './SocialIcons';
 
 export function CtaBand() {
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -31,7 +32,7 @@ export function CtaBand() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-accent-foreground/25 bg-white/85 px-6 py-3.5 text-sm font-bold text-accent-foreground transition-transform hover:-translate-y-0.5 hover:bg-white sm:py-4 sm:text-base"
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 text-[#1da851]" />
             WhatsApp {COMPANY_INFO.whatsappDisplay}
           </a>
         </div>

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, CheckCircle2, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
-import { InstagramIcon, TikTokIcon } from '../components/SocialIcons';
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from '../components/SocialIcons';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -98,7 +98,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-bold text-foreground transition hover:border-accent hover:bg-accent hover:text-accent-foreground"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               Chat on WhatsApp ({COMPANY_INFO.whatsappDisplay})
             </a>
 
@@ -150,7 +150,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground transition-transform hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Send via WhatsApp
                 </a>
                 <a
