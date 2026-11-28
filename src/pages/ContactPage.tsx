@@ -29,7 +29,7 @@ export default function ContactPage() {
     }
   };
 
-  const whatsappBody = `Hello Pesher Constructions, my name is ${name || 'a prospective client'}. I would like a quotation for ${service}.\n\nPhone: ${phone}\nDetails: ${details}`;
+  const whatsappBody = `Hello Pesher Creations, my name is ${name || 'a prospective client'}. I would like a quotation for ${service}.\n\nPhone: ${phone}\nDetails: ${details}`;
   const whatsappHref = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(whatsappBody)}`;
   const mailtoBody = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nService: ${service}\n\n${details}`;
   const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Quote request — ' + service)}&body=${encodeURIComponent(mailtoBody)}`;
@@ -61,11 +61,11 @@ export default function ContactPage() {
                 <Phone className="h-5 w-5" />
               </div>
               <div className="text-sm font-semibold sm:text-base">
-                <a href="tel:+256770504359" className="block hover:text-primary">
-                  +256 770 504 359
+                <a href="tel:+256701045450" className="block hover:text-primary">
+                  +256 701 045 450 (Call &amp; WhatsApp)
                 </a>
-                <a href="tel:+256701045450" className="block text-muted-foreground hover:text-primary">
-                  +256 701 045 450
+                <a href="tel:+256770504359" className="block text-muted-foreground hover:text-primary">
+                  +256 770 504 359
                 </a>
               </div>
             </div>
@@ -92,13 +92,13 @@ export default function ContactPage() {
 
           <div className="pt-2">
             <a
-              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
+              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello Pesher Creations, I would like to inquire about a project.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-bold text-foreground transition hover:border-accent hover:bg-accent hover:text-accent-foreground"
             >
               <MessageCircle className="h-4 w-4" />
-              Chat with us on WhatsApp
+              Chat on WhatsApp ({COMPANY_INFO.whatsappDisplay})
             </a>
           </div>
         </Reveal>

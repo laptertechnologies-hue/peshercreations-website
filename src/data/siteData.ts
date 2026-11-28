@@ -17,14 +17,15 @@ export interface ProjectItem {
 }
 
 export const COMPANY_INFO = {
-  name: 'Pesher Constructions',
+  name: 'Pesher Creations',
   legalName: 'Pesher Creations',
   tagline: 'Anchoring possibility',
   domain: 'https://peshercreations.com',
-  phones: ['+256 770 504 359', '+256 701 045 450'],
-  primaryPhone: '+256 770 504 359',
-  whatsappNumber: '256770504359',
-  email: 'Peshercreations@gmail.com',
+  phones: ['+256 701 045 450', '+256 770 504 359'],
+  primaryPhone: '+256 701 045 450',
+  whatsappNumber: '256701045450',
+  whatsappDisplay: '+256 701 045 450',
+  email: 'peshercreations@gmail.com',
   location: 'Kampala, Uganda',
 };
 

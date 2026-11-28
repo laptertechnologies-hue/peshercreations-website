@@ -20,11 +20,12 @@ export default function PrivacyPolicyPage() {
               Effective Date: November 28, 2026
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {COMPANY_INFO.legalName} (operating as <strong>{COMPANY_INFO.name}</strong>,
-              &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy and
-              is committed to protecting personal information shared with us through{' '}
-              <strong>peshercreations.com</strong>, phone, email, or WhatsApp, in accordance with
-              the Data Protection and Privacy Act of Uganda and applicable international standards.
+              <strong>{COMPANY_INFO.name}</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or
+              &ldquo;us&rdquo;) respects your privacy and is committed to protecting personal
+              information shared with us through <strong>peshercreations.com</strong>, phone, email
+              ({COMPANY_INFO.email}), or WhatsApp ({COMPANY_INFO.whatsappDisplay}), in accordance
+              with the Data Protection and Privacy Act of Uganda and applicable international
+              standards.
             </p>
           </div>
 

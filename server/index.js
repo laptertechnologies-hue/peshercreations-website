@@ -140,32 +140,32 @@ app.use(
 
 const ROUTE_SEO = {
   '/': {
-    title: 'Pesher Constructions — Building Excellence Across Uganda',
+    title: 'Pesher Creations — Building Excellence Across Uganda',
     description:
-      'Architectural design, building construction, power systems and civil works across Uganda. Honest pricing, skilled crews.',
+      'Architectural design, building construction, power systems and civil works across Uganda by Pesher Creations. Honest pricing, skilled crews.',
   },
   '/services': {
-    title: 'Services — Pesher Constructions',
+    title: 'Services — Pesher Creations',
     description:
       'Architectural design and 3D concepts, building construction, power and electro-mechanical, civil works, land surveying and consultancy.',
   },
   '/projects': {
-    title: 'Projects — Pesher Constructions',
+    title: 'Projects — Pesher Creations',
     description:
-      'Homes in Mukono and Kakiri, 3D concepts, box culverts, drainage and electro-mechanical installations by Pesher.',
+      'Homes in Mukono and Kakiri, 3D concepts, box culverts, drainage and electro-mechanical installations by Pesher Creations.',
   },
   '/contact': {
-    title: 'Contact & Quotes — Pesher Constructions',
+    title: 'Contact & Quotes — Pesher Creations',
     description:
-      'Request a clear, honest quotation for design, construction, power or civil works in Uganda.',
+      'Request a clear, honest quotation from Pesher Creations for design, construction, power or civil works in Uganda.',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy — Pesher Constructions',
+    title: 'Privacy Policy — Pesher Creations',
     description:
-      'How Pesher Constructions collects, uses, and protects your personal and project inquiry information.',
+      'How Pesher Creations collects, uses, and protects your personal and project inquiry information.',
   },
   '/cookie-policy': {
-    title: 'Cookie Policy — Pesher Constructions',
+    title: 'Cookie Policy — Pesher Creations',
     description:
       'Details on the cookies and local storage used on peshercreations.com and how to manage your preferences.',
   },

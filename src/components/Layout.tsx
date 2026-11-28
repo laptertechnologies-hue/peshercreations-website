@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Mail, Phone, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { CookieConsent, triggerCookieSettings } from './CookieConsent';
 
@@ -13,32 +13,32 @@ const NAV_LINKS = [
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Pesher Constructions — Building Excellence Across Uganda',
+    title: 'Pesher Creations — Building Excellence Across Uganda',
     description:
-      'Architectural design, building construction, power systems and civil works across Uganda. Honest pricing, skilled crews.',
+      'Architectural design, building construction, power systems and civil works across Uganda by Pesher Creations. Honest pricing, skilled crews.',
   },
   '/services': {
-    title: 'Services — Pesher Constructions',
+    title: 'Services — Pesher Creations',
     description:
       'Architectural design and 3D concepts, building construction, power and electro-mechanical, civil works, land surveying and consultancy.',
   },
   '/projects': {
-    title: 'Projects — Pesher Constructions',
+    title: 'Projects — Pesher Creations',
     description:
-      'Homes in Mukono and Kakiri, 3D concepts, box culverts, drainage and electro-mechanical installations by Pesher.',
+      'Homes in Mukono and Kakiri, 3D concepts, box culverts, drainage and electro-mechanical installations by Pesher Creations.',
   },
   '/contact': {
-    title: 'Contact & Quotes — Pesher Constructions',
+    title: 'Contact & Quotes — Pesher Creations',
     description:
-      'Request a clear, honest quotation for design, construction, power or civil works in Uganda.',
+      'Request a clear, honest quotation from Pesher Creations for design, construction, power or civil works in Uganda.',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy — Pesher Constructions',
+    title: 'Privacy Policy — Pesher Creations',
     description:
-      'How Pesher Constructions collects, uses, and protects your personal and project inquiry information.',
+      'How Pesher Creations collects, uses, and protects your personal and project inquiry information.',
   },
   '/cookie-policy': {
-    title: 'Cookie Policy — Pesher Constructions',
+    title: 'Cookie Policy — Pesher Creations',
     description:
       'Details on the cookies and local storage used on peshercreations.com and how to manage your preferences.',
   },
@@ -95,6 +95,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [location.pathname]);
 
   const solidHeader = scrolled || menuOpen;
+  const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
+    'Hello Pesher Creations, I would like to inquire about a project.'
+  )}`;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -110,7 +113,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           >
             <img
               src="/images/pesher-logo.jpg"
-              alt="Pesher Constructions"
+              alt="Pesher Creations"
               className="h-8 w-auto sm:h-9"
             />
           </Link>
@@ -203,10 +206,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <p className="mt-2 text-xs uppercase tracking-[0.3em] text-accent sm:text-sm">
               {COMPANY_INFO.tagline}
             </p>
-            <p className="mt-4 text-xs opacity-75">
-              {COMPANY_INFO.phones.join(' · ')}
-            </p>
-            <p className="mt-1 text-xs opacity-75">{COMPANY_INFO.email}</p>
+            <div className="mt-4 space-y-2 text-xs sm:text-sm">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-fit items-center gap-2 opacity-85 transition hover:text-accent hover:opacity-100"
+              >
+                <MessageCircle className="h-4 w-4 text-accent" />
+                <span>WhatsApp: {COMPANY_INFO.whatsappDisplay}</span>
+              </a>
+              <p className="flex flex-wrap items-center gap-2 opacity-80">
+                <Phone className="h-4 w-4 text-accent" />
+                <a href="tel:+256701045450" className="hover:text-accent">
+                  +256 701 045 450
+                </a>
+                <span>·</span>
+                <a href="tel:+256770504359" className="hover:text-accent">
+                  +256 770 504 359
+                </a>
+              </p>
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="flex w-fit items-center gap-2 opacity-85 transition hover:text-accent hover:opacity-100"
+              >
+                <Mail className="h-4 w-4 text-accent" />
+                <span>{COMPANY_INFO.email}</span>
+              </a>
+            </div>
           </div>
 
           <p className="text-sm leading-7 opacity-80">
@@ -249,7 +276,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="border-t border-white/10 px-5 py-6 text-center text-xs opacity-60">
-          © {new Date().getFullYear()} {COMPANY_INFO.name} · Uganda
+          © {new Date().getFullYear()} {COMPANY_INFO.name} · {COMPANY_INFO.email} · Uganda
         </div>
       </footer>
 

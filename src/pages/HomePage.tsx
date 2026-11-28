@@ -22,7 +22,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-28 text-ink-foreground sm:pb-20 sm:pt-32">
           <p className="animate-rise text-xs font-bold uppercase tracking-[0.26em] text-accent sm:text-sm sm:tracking-[0.3em]">
-            Pesher Constructions · Uganda
+            Pesher Creations · Uganda
           </p>
           <h1
             className="animate-rise mt-4 max-w-4xl text-4xl font-black leading-[0.98] sm:mt-5 sm:text-6xl md:text-8xl"
@@ -104,7 +104,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-xl md:col-span-5">
               <img
                 src="/images/pesher-team-directors.jpg"
-                alt="Pesher Constructions leadership team on site"
+                alt="Pesher Creations leadership team on site"
                 className="aspect-[16/10] w-full object-cover object-top"
               />
             </div>
